@@ -2,6 +2,7 @@ import { maxImportBytes, maxLibrarySize, readLibrary } from "./learning.mjs";
 import { normalizeStudyPlan, readPlan } from "./planner.mjs";
 
 const kind = "powtorka-private";
+const indexKind = "powtorka-library";
 const storeName = "lessons";
 export const maxPhotos = 8;
 const maxPhotoBytes = 5 * 1024 * 1024;
@@ -79,9 +80,94 @@ export function recordsFor(lessons) {
   return lessons.map(lesson => ({ lesson }));
 }
 
-export async function readPrivateFile(file, { allowEmpty = false } = {}) {
+function onlyFields(value, fields) {
+  return value && typeof value === "object" && !Array.isArray(value) &&
+    Object.keys(value).every(key => fields.includes(key));
+}
+
+function libraryPath(value) {
+  if (typeof value !== "string" || value.length > 240 ||
+      !value.split("/").every(part => /^[a-z0-9][a-z0-9._-]*$/i.test(part))) {
+    throw new Error("Użyj względnych ścieżek z literami ASCII, cyframi, kropką, myślnikiem lub podkreśleniem.");
+  }
+  return value;
+}
+
+function jsonPaths(values) {
+  if (!Array.isArray(values) || values.length > maxLibrarySize || new Set(values).size !== values.length) {
+    throw new Error("Indeks biblioteki ma nieprawidłową lub powtórzoną listę plików.");
+  }
+  return values.map(value => {
+    const path = libraryPath(value);
+    if (!path.endsWith(".json")) throw new Error("Indeks musi wskazywać pliki JSON.");
+    return path;
+  });
+}
+
+async function readSplitLibrary(index, indexSize, readEntry, allowEmpty) {
+  if (!readEntry) throw new Error("To indeks biblioteki. Wybierz Połącz z GitHubem lub wczytaj gotowy pakiet do importu.");
+  if (indexSize > maxImportBytes || index.version !== 1 || !onlyFields(index, ["kind", "version", "lessons", "calendar"])) {
+    throw new Error("Nieprawidłowy indeks biblioteki.");
+  }
+  const lessonPaths = jsonPaths(index.lessons);
+  const calendarPaths = jsonPaths(index.calendar ?? []);
+  const records = [];
+  const assessments = [];
+  const studyPlans = [];
+  let total = indexSize;
+  async function load(path, limit) {
+    try {
+      const file = await readEntry(path, limit);
+      total += file.size;
+      if (file.size > limit || total > maxPackBytes) throw new Error("Przekroczono limit rozmiaru materiałów.");
+      return file;
+    } catch (error) {
+      throw new Error(path + " — " + error.message, { cause: error });
+    }
+  }
+  async function loadJson(path) {
+    try {
+      return JSON.parse(await (await load(path, maxImportBytes)).text());
+    } catch (error) {
+      if (error instanceof SyntaxError) throw new Error(path + " — nieprawidłowy JSON.", { cause: error });
+      throw error;
+    }
+  }
+  for (const path of lessonPaths) {
+    const entry = await loadJson(path);
+    const photos = entry?.photos ?? [];
+    if (!onlyFields(entry, ["lesson", "photos"]) || !Array.isArray(photos) || photos.length > maxPhotos) {
+      throw new Error(path + " — podaj lekcję i najwyżej 8 zdjęć.");
+    }
+    const [lesson] = readLibrary({ version: 2, lessons: [entry.lesson] });
+    const attachments = [];
+    for (const attachment of photos) {
+      if (!onlyFields(attachment, ["name", "path"])) throw new Error(path + " — podaj nazwę i ścieżkę zdjęcia.");
+      const relative = libraryPath(attachment.path);
+      const extension = relative.split(".").at(-1).toLowerCase();
+      const formats = { jpg: "image/jpeg", jpeg: "image/jpeg", png: "image/png", webp: "image/webp" };
+      if (!Object.hasOwn(formats, extension)) throw new Error(relative + " — wybierz JPG, PNG lub WebP.");
+      const file = await load(path.slice(0, path.lastIndexOf("/") + 1) + relative, maxPhotoBytes);
+      attachments.push(photo(attachment.name, formats[extension], new Uint8Array(await file.arrayBuffer())));
+    }
+    records.push({ lesson, photos: attachments });
+  }
+  if (new Set(records.map(record => record.lesson.id)).size !== records.length) throw new Error("Powtórzony identyfikator lekcji w bibliotece.");
+  for (const path of calendarPaths) {
+    const entry = await loadJson(path);
+    if (!onlyFields(entry, ["assessments", "studyPlans"])) throw new Error(path + " — nieprawidłowy plik kalendarza.");
+    assessments.push(...readAssessments(entry.assessments ?? []));
+    studyPlans.push(...readStudyPlans(entry.studyPlans));
+    if (assessments.length > maxLibrarySize || studyPlans.length > maxLibrarySize) throw new Error("Kalendarz przekracza limit 250 wpisów danego rodzaju.");
+  }
+  if (!allowEmpty && !records.length && !assessments.length && !studyPlans.length) throw new Error("Biblioteka jest pusta.");
+  return { records, assessments: readAssessments(assessments), studyPlans: readStudyPlans(studyPlans) };
+}
+
+export async function readPrivateFile(file, { allowEmpty = false, readEntry } = {}) {
   if (file.size > maxPackBytes) throw new Error("Prywatny pakiet może mieć do 40 MB.");
   const data = JSON.parse(await file.text());
+  if (data?.kind === indexKind) return readSplitLibrary(data, file.size, readEntry, allowEmpty);
   if (data?.kind !== kind) {
     if (file.size > maxImportBytes) throw new Error("Plik z samym tekstem może mieć do 2 MB.");
     if (data?.kind === "powtorka-plan") {
