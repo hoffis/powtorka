@@ -1,0 +1,261 @@
+{
+  "version": 2,
+  "lessons": [
+    {
+      "id": "ulamki",
+      "subject": "Matematyka",
+      "unit": "Ułamki zwykłe",
+      "title": "Co to jest ułamek?",
+      "summary": "Podziel pizzę na równe kawałki i poznaj licznik oraz mianownik.",
+      "body": "Wyobraź sobie pizzę podzieloną na 8 równych kawałków. Jeśli zjesz 3 kawałki, zjesz 3/8 pizzy. Ułamek pozwala zapisać część całości.\n\nLicznik to liczba nad kreską ułamkową. Mówi, ile części bierzemy. Mianownik to liczba pod kreską. Mówi, na ile równych części podzieliliśmy całość. W zapisie 3/8 licznik to 3, a mianownik to 8. Mianownik nie może być zerem.\n\nJeśli podzielisz tę samą pizzę na 4 równe części, 2/4 pizzy to połowa. Przy podziale na 8 równych części 4/8 to też połowa. Różne ułamki mogą więc oznaczać tę samą część całości.\n\nJak obliczyć 2/5 z 20? Najpierw podziel 20 przez 5, żeby znaleźć jedną piątą. Otrzymasz 4. Weź dwie takie części: 2 × 4 = 8.",
+      "task": "Narysuj dwa koła. Jedno podziel na 4 równe części, drugie na 8. Zamaluj po połowie każdego koła i wyjaśnij na głos, dlaczego 2/4 i 4/8 oznaczają tyle samo.",
+      "cards": [
+        {
+          "id": "licznik",
+          "front": "Co mówi licznik ułamka?",
+          "back": "Ile części całości bierzemy. Jest nad kreską ułamkową."
+        },
+        {
+          "id": "mianownik",
+          "front": "Co mówi mianownik ułamka?",
+          "back": "Na ile równych części podzielono całość. Jest pod kreską ułamkową."
+        },
+        {
+          "id": "polowa",
+          "front": "Ile kawałków z 8 równych kawałków pizzy tworzy połowę?",
+          "back": "4 kawałki. Dwie grupy po 4 kawałki tworzą całą pizzę."
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Czekoladę podzielono na 6 równych kawałków. Zjedzono 2. Jaki ułamek czekolady zjedzono?",
+          "options": [
+            "2/6",
+            "6/2",
+            "4/6"
+          ],
+          "answer": 0,
+          "explanation": "Licznik 2 oznacza zjedzone kawałki. Mianownik 6 to liczba wszystkich równych kawałków.",
+          "type": "choice"
+        },
+        {
+          "prompt": "Która liczba jest mianownikiem ułamka 5/9?",
+          "options": [
+            "5",
+            "9",
+            "14"
+          ],
+          "answer": 1,
+          "explanation": "Mianownik to liczba pod kreską ułamkową. W zapisie z ukośnikiem jest po jego prawej stronie.",
+          "type": "choice"
+        },
+        {
+          "prompt": "Który ułamek oznacza połowę całości?",
+          "options": [
+            "1/4",
+            "4/4",
+            "3/6"
+          ],
+          "answer": 2,
+          "explanation": "Trzy z sześciu równych części tworzą połowę, bo dwie trójki razem dają sześć.",
+          "type": "choice"
+        },
+        {
+          "prompt": "Ada pokroiła jabłko na dwa kawałki różnej wielkości. Czy każdy z nich to 1/2 jabłka?",
+          "options": [
+            "Tak, bo są dwa kawałki.",
+            "Nie, bo kawałki powinny być równe."
+          ],
+          "answer": 1,
+          "explanation": "Połowa to jedna z dwóch równych części całości.",
+          "type": "choice"
+        },
+        {
+          "type": "text",
+          "prompt": "Jak nazywa się liczba nad kreską ułamkową?",
+          "answers": [
+            "licznik",
+            "licznik ułamka",
+            "to licznik"
+          ],
+          "explanation": "Licznik mówi, ile równych części bierzemy."
+        },
+        {
+          "type": "number",
+          "prompt": "Zapisz w postaci ułamka: 3 z 12 równych części.",
+          "answers": [
+            "3/12"
+          ],
+          "explanation": "Wzięto 3 z 12 części. Ułamek 3/12 można skrócić do 1/4."
+        }
+      ],
+      "tags": [
+        "ułamki",
+        "licznik i mianownik"
+      ],
+      "generators": [
+        {
+          "title": "Ułamek liczby",
+          "operation": "fraction-of",
+          "a": [
+            3,
+            10
+          ],
+          "b": [
+            2,
+            15
+          ],
+          "numerator": 2
+        }
+      ]
+    },
+    {
+      "id": "woda",
+      "subject": "Przyroda",
+      "unit": "Woda w przyrodzie",
+      "title": "Wędrówka kropli wody",
+      "summary": "Sprawdź, jak woda trafia z kałuży do chmury i wraca na ziemię.",
+      "body": "Słońce ogrzewa wodę w morzach, jeziorach i kałużach. Część tej wody zmienia się w niewidoczną parę wodną i miesza z powietrzem. To parowanie.\n\nGdy wilgotne powietrze się ochładza, para wodna może zmienić się w drobne krople. To skraplanie. Chmury składają się z małych kropelek wody lub kryształków lodu.\n\nKiedy krople lub kryształki staną się wystarczająco duże, spadają jako opad, na przykład deszcz lub śnieg. Część wody wsiąka w ziemię, a część płynie rzekami do jezior i mórz. Woda może znowu odparować.",
+      "task": "Narysuj strzałki między kałużą, chmurą i ziemią. Opowiedz własnymi słowami, co dzieje się na każdej strzałce.",
+      "cards": [
+        {
+          "id": "parowanie",
+          "front": "Co dzieje się z wodą podczas parowania?",
+          "back": "Ciekła woda zmienia się w parę wodną."
+        },
+        {
+          "id": "skraplanie",
+          "front": "Jak powstają drobne krople w ochłodzonym powietrzu?",
+          "back": "Para wodna zmienia się w krople ciekłej wody. To skraplanie."
+        },
+        {
+          "id": "opad",
+          "front": "Podaj dwa przykłady opadów.",
+          "back": "Na przykład deszcz i śnieg. Innym przykładem jest grad."
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Kałuża powoli znika w słoneczny dzień. Jak nazywa się zmiana wody w parę?",
+          "options": [
+            "Parowanie",
+            "Skraplanie",
+            "Zamarzanie"
+          ],
+          "answer": 0,
+          "explanation": "Podczas parowania ciekła woda zmienia się w niewidoczną parę wodną.",
+          "type": "choice"
+        },
+        {
+          "prompt": "Na zewnętrznej stronie zimnej szklanki pojawiły się krople. Skąd się wzięły?",
+          "options": [
+            "Woda przeniknęła przez szkło.",
+            "Para z powietrza skropliła się na szklance.",
+            "Szkło zaczęło topnieć."
+          ],
+          "answer": 1,
+          "explanation": "Para wodna w powietrzu ochładza się przy zimnej szklance i skrapla na jej powierzchni.",
+          "type": "choice"
+        },
+        {
+          "prompt": "Który przykład przedstawia opad?",
+          "options": [
+            "Wysychanie mokrej koszulki",
+            "Powstawanie rosy na trawie",
+            "Śnieg spadający z chmury"
+          ],
+          "answer": 2,
+          "explanation": "Opad spada z chmur na ziemię. Przykładami są deszcz, śnieg i grad.",
+          "type": "choice"
+        },
+        {
+          "type": "text",
+          "prompt": "Jak nazywa się zmiana pary wodnej w ciekłą wodę?",
+          "answers": [
+            "skraplanie",
+            "skraplanie się",
+            "kondensacja"
+          ],
+          "explanation": "Podczas skraplania para wodna zmienia się w drobne krople wody."
+        }
+      ],
+      "tags": [
+        "obieg wody",
+        "zmiany stanów skupienia"
+      ]
+    },
+    {
+      "id": "czesci-mowy",
+      "subject": "Język polski",
+      "unit": "Części mowy",
+      "title": "Rzeczownik, czasownik, przymiotnik",
+      "summary": "Znajdź w zdaniu nazwy, czynności i cechy. To trzy sposoby na rozpoznanie słów.",
+      "body": "Rzeczownik nazywa między innymi osobę, zwierzę, rzecz albo miejsce. W podstawowej formie odpowiada na pytania „kto?” lub „co?”. Przykłady to Ela, kot, książka i szkoła.\n\nCzasownik mówi między innymi o tym, co ktoś robi lub co się dzieje. Zapytaj na przykład „co robi?”, „co zrobił?” albo „co się dzieje?”. Przykładami są czyta, pobiegł i pada.\n\nPrzymiotnik określa cechę. Pomagają pytania „jaki?”, „jaka?” i „jakie?”. W zdaniu „Mały kot mruczy” wyraz „mały” to przymiotnik, „kot” to rzeczownik, a „mruczy” to czasownik.",
+      "task": "Ułóż własne zdanie o zwierzęciu. Znajdź w nim rzeczownik, czasownik i przymiotnik. Wyjaśnij, jakie pytanie pomaga rozpoznać każdy z tych wyrazów.",
+      "cards": [
+        {
+          "id": "rzeczownik",
+          "front": "Jak rozpoznać rzeczownik w podstawowej formie?",
+          "back": "Zapytaj „kto?” lub „co?”. Rzeczownik może nazywać na przykład osobę, zwierzę lub rzecz."
+        },
+        {
+          "id": "czasownik",
+          "front": "Który wyraz w zdaniu „Pies biega po ogrodzie” jest czasownikiem?",
+          "back": "„Biega”, bo odpowiada na pytanie „co robi?”."
+        },
+        {
+          "id": "przymiotnik",
+          "front": "Na jakie pytania odpowiada przymiotnik?",
+          "back": "Na pytania takie jak „jaki?”, „jaka?” i „jakie?”."
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "W którym zestawie są same rzeczowniki?",
+          "options": [
+            "cichy, dom, biegnie",
+            "szkoła, uczeń, zeszyt",
+            "widzi, słyszy, czyta"
+          ],
+          "answer": 1,
+          "explanation": "Szkoła, uczeń i zeszyt to nazwy. W podstawowej formie odpowiadają na pytania „kto?” lub „co?”.",
+          "type": "choice"
+        },
+        {
+          "prompt": "Który wyraz w zdaniu „Zielona żaba skacze” określa cechę żaby?",
+          "options": [
+            "Zielona",
+            "żaba",
+            "skacze"
+          ],
+          "answer": 0,
+          "explanation": "„Zielona” odpowiada na pytanie „jaka?” i określa kolor żaby.",
+          "type": "choice"
+        },
+        {
+          "prompt": "Który wyraz w zdaniu „Marek narysował czerwoną rakietę” jest czasownikiem?",
+          "options": [
+            "Marek",
+            "czerwoną",
+            "narysował"
+          ],
+          "answer": 2,
+          "explanation": "„Narysował” odpowiada na pytanie „co zrobił?”.",
+          "type": "choice"
+        },
+        {
+          "type": "text",
+          "prompt": "Wpisz czasownik ze zdania „Biały pies śpi”.",
+          "answers": [
+            "śpi"
+          ],
+          "explanation": "„Śpi” mówi, co robi pies, dlatego jest czasownikiem."
+        }
+      ],
+      "tags": [
+        "części mowy",
+        "rzeczownik i czasownik"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+node_modules/
+*.powtorka.json
+/materialy-prywatne/
+/docs/materialy.json

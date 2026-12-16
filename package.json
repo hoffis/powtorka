@@ -1,0 +1,26 @@
+{
+  "name": "powtorka",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "^22.13.0 || >=24"
+  },
+  "scripts": {
+    "dev": "python3 -m http.server 8000 --bind 127.0.0.1 --directory docs",
+    "build:pages": "node scripts/build-pages.mjs",
+    "lint": "npm run lint:code && npm run lint:styles && npm run lint:materials",
+    "lint:code": "eslint .",
+    "lint:styles": "stylelint docs/style.css",
+    "lint:materials": "node scripts/lint-materials.mjs",
+    "test": "node --test",
+    "check": "npm run lint && npm test"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@eslint/json": "2.1.2",
+    "eslint": "10.17.0",
+    "globals": "16.5.0",
+    "stylelint": "17.16.0"
+  }
+}
