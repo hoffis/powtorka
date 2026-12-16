@@ -19,14 +19,31 @@ Aplikacja do nauki w klasie 4. Uczeń może czytać notatki, ćwiczyć z fiszkam
 
 ## Pobieranie z prywatnego repozytorium GitHub
 
-1. Załóż oddzielne prywatne repozytorium z materiałami dla każdego dziecka. Umieść w nim plik pobrany z aplikacji, np. `materialy-prywatne.powtorka.json`, albo plik lekcji w formacie opisanym w instrukcji dla AI. Aplikacja czyta plik z domyślnej gałęzi repozytorium.
+1. Załóż oddzielne prywatne repozytorium z materiałami dla każdego dziecka. W domyślnej gałęzi umieść indeks rozdzielonej biblioteki lub jeden dotychczasowy pakiet.
 2. W ustawieniach GitHuba utwórz osobny token **fine-grained personal access token** dla każdego repozytorium. W **Repository access** wybierz **Only select repositories**, wskaż jedno repozytorium i ustaw **Contents → Read-only**. Wybierz właściciela repozytorium jako **Resource owner**.
-3. Na telefonie otwórz opublikowaną aplikację przez HTTPS. W **Materiały → Połącz z GitHubem** wpisz adres wybranego repozytorium, ścieżkę pliku i token. Wybierz **Zapisz i pobierz materiały**.
-4. Przy kolejnych aktualizacjach zamień plik w prywatnym repozytorium i wybierz **Materiały → Pobierz z GitHuba**. Po pobraniu aplikacja korzysta z lokalnej kopii pakietu. Opcja **Odłącz repozytorium** usuwa z tego urządzenia zapisany token i kopię pobranego pakietu.
+3. Na telefonie otwórz opublikowaną aplikację przez HTTPS. W **Materiały → Połącz z GitHubem** wpisz `właściciel/repozytorium` i token. Puste pole ścieżki oznacza `materialy-prywatne.powtorka.json` w katalogu głównym. Wybierz **Zapisz i pobierz materiały**.
+4. Po edycji plików w prywatnym repozytorium wybierz **Materiały → Pobierz z GitHuba**. Aplikacja czyta pliki z tego samego commitu i zapisuje lokalną kopię. Opcja **Odłącz repozytorium** usuwa z tego urządzenia zapisany token i kopię pobranego pakietu.
 
 Token jest szyfrowany kluczem zapisanym w tej przeglądarce. Aplikacja może go użyć po ponownym otwarciu strony i wysyła go wyłącznie w nagłówku zapytań do `api.github.com`. Pliki lekcji i eksporty zawierają materiały bez tokenu. Dotychczasowy import pliku działa także bez podłączenia repozytorium.
 
 [Tworzenie tokenu GitHub](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens)
+
+## Organizacja biblioteki
+
+Mały indeks `materialy-prywatne.powtorka.json` zawiera względne ścieżki do lekcji i opcjonalnych kalendarzy.
+
+```json
+{
+  "kind": "powtorka-library",
+  "version": 1,
+  "lessons": ["matematyka/klasa-4/ulamki/wprowadzenie.json"],
+  "calendar": ["matematyka/klasa-4/ulamki/terminy.json"]
+}
+```
+
+W pliku lekcji umieść obiekt `lesson` zgodny z [formatem dla AI](MATERIALY-AI.md) i opcjonalną tablicę `photos` z polami `name` i `path`. Ścieżka zdjęcia jest względna wobec pliku lekcji, np. `zdjecia/rysunek.png`. Plik kalendarza zawiera tablice `assessments` i `studyPlans`. Nową lekcję dopisz do indeksu. Przy edycji zachowaj jej ID i zwiększ `updatedAt`.
+
+Sprawdź bibliotekę przez `npm run lint:materials -- ścieżka/do/indeksu.json`. Aby przekazać ją jako jeden plik do importu, uruchom `npm run pack:materials -- ścieżka/do/indeksu.json nowy-pakiet.powtorka.json`.
 
 ## Publikacja aplikacji na GitHub Pages
 

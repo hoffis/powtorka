@@ -77,3 +77,5 @@ Każdy zakres `[min, max]` mieści się między 1 a 1000. Dla `fraction-of` mian
 1. Zapisz odpowiedź jako plik JSON. Uruchom `npm run lint:materials -- ścieżka/do/pliku.json`.
 2. Przeczytaj notatkę i samodzielnie sprawdź klucz odpowiedzi. Walidator sprawdza format i spójność danych. Poprawność merytoryczna wymaga przeglądu.
 3. W aplikacji wybierz **Materiały → Importuj pakiet**. W edytorze możesz dołączyć prywatne zdjęcia. Gotowy pakiet pobierz w panelu **Dla rodzica** i przekaż osobno lub zapisz w prywatnym repozytorium.
+
+Jeśli prywatne repozytorium korzysta z indeksu biblioteki, zapisz pojedynczy obiekt lekcji w polu `lesson` własnego pliku JSON. Dodaj ścieżkę pliku do `lessons` w indeksie. Wpisy ze zdjęciami w `photos` wskazują zwykłe pliki JPG, PNG lub WebP. Sprawdź całą bibliotekę, podając ścieżkę indeksu do `npm run lint:materials`. [Przykład indeksu i eksport pakietu](README.md#organizacja-biblioteki)

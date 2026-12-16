@@ -1,4 +1,4 @@
-import { maxPackBytes, readPrivateFile } from "./private.mjs";
+import { maxPackBytes, readPrivateFile } from "./private.mjs?v=3";
 
 const api = "https://api.github.com";
 const storeName = "github";
@@ -21,7 +21,7 @@ function checkToken(token) {
   }
 }
 
-async function githubRequest(path, token, accept, fetcher, etag) {
+async function githubRequest(path, token, accept, fetcher) {
   let response;
   try {
     response = await fetcher(api + path, {
@@ -33,14 +33,12 @@ async function githubRequest(path, token, accept, fetcher, etag) {
       headers: {
         Accept: accept,
         Authorization: "Bearer " + token,
-        "X-GitHub-Api-Version": "2026-03-10",
-        ...(etag ? { "If-None-Match": etag } : {})
+        "X-GitHub-Api-Version": "2026-03-10"
       }
     });
   } catch {
     throw new Error("Nie udało się połączyć z GitHubem. Sprawdź połączenie i spróbuj ponownie.");
   }
-  if (etag && response.status === 304) return response;
   if (response.status === 401) throw new Error("GitHub odrzucił token. Sprawdź jego ważność lub zapisz nowy token.");
   if (response.status === 403 || response.status === 429) throw new Error("GitHub odmówił dostępu. Sprawdź uprawnienia tokenu lub spróbuj później.");
   if (response.status === 404) throw new Error("GitHub nie znalazł repozytorium lub pliku. Sprawdź ścieżkę i zakres dostępu tokenu.");
@@ -48,9 +46,9 @@ async function githubRequest(path, token, accept, fetcher, etag) {
   return response;
 }
 
-async function readLimitedBody(response) {
-  const sizeError = () => new Error("Prywatny pakiet z GitHuba może mieć do 40 MB.");
-  if (Number(response.headers.get("Content-Length")) > maxPackBytes) {
+async function readLimitedBody(response, limit) {
+  const sizeError = () => new Error("Plik z GitHuba przekracza dozwolony rozmiar.");
+  if (Number(response.headers.get("Content-Length")) > limit) {
     await response.body?.cancel();
     throw sizeError();
   }
@@ -63,7 +61,7 @@ async function readLimitedBody(response) {
       const { done, value } = await reader.read();
       if (done) return new Blob(chunks);
       length += value.byteLength;
-      if (length > maxPackBytes) throw sizeError();
+      if (length > limit) throw sizeError();
       chunks.push(value);
     }
   } finally {
@@ -71,16 +69,30 @@ async function readLimitedBody(response) {
   }
 }
 
-export async function fetchGitHubPack(settings, token, { fetcher = fetch, etag } = {}) {
+function encodePath(path) {
+  return path.split("/").map(encodeURIComponent).join("/");
+}
+
+export async function fetchGitHubPack(settings, token, { fetcher = fetch, revision: previousRevision } = {}) {
   checkToken(token);
-  const repository = "/repos/" + [settings.owner, settings.repo].map(encodeURIComponent).join("/");
-  const metadata = await githubRequest(repository, token, "application/vnd.github+json", fetcher);
-  if ((await metadata.json()).private !== true) throw new Error("Wybierz prywatne repozytorium z materiałami.");
-  const path = settings.path.split("/").map(encodeURIComponent).join("/");
-  const response = await githubRequest(repository + "/contents/" + path, token, "application/vnd.github.raw+json", fetcher, etag);
-  if (response.status === 304) return null;
-  const pack = await readPrivateFile(await readLimitedBody(response), { allowEmpty: true });
-  return { ...pack, etag: response.headers.get("ETag") };
+  const repository = "/repos/" + encodePath(settings.owner + "/" + settings.repo);
+  const metadata = await (await githubRequest(repository, token, "application/vnd.github+json", fetcher)).json();
+  if (metadata.private !== true) throw new Error("Wybierz prywatne repozytorium z materiałami.");
+  if (typeof metadata.default_branch !== "string" || !metadata.default_branch) throw new Error("Repozytorium nie ma domyślnej gałęzi.");
+  const ref = await githubRequest(repository + "/git/ref/heads/" + encodePath(metadata.default_branch), token, "application/vnd.github+json", fetcher);
+  const revision = (await ref.json()).object?.sha;
+  if (typeof revision !== "string" || !/^[a-f0-9]{40}$/.test(revision)) throw new Error("Nie udało się odczytać wersji biblioteki.");
+  if (revision === previousRevision) return null;
+
+  async function read(path, limit) {
+    const url = repository + "/contents/" + encodePath(path) + "?ref=" + revision;
+    return readLimitedBody(await githubRequest(url, token, "application/vnd.github.raw+json", fetcher), limit);
+  }
+  const base = settings.path.slice(0, settings.path.lastIndexOf("/") + 1);
+  const pack = await readPrivateFile(await read(settings.path, maxPackBytes), {
+    allowEmpty: true, readEntry: (path, limit) => read(base + path, limit)
+  });
+  return { ...pack, revision };
 }
 
 export async function lockToken(token) {

@@ -13,6 +13,7 @@
     "lint:code": "eslint .",
     "lint:styles": "stylelint docs/style.css",
     "lint:materials": "node scripts/lint-materials.mjs",
+    "pack:materials": "node scripts/lint-materials.mjs --pack",
     "test": "node --test",
     "check": "npm run lint && npm test"
   },

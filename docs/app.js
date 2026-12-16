@@ -5,8 +5,8 @@ import {
 import {
   libraryRecords, loadPrivateRecords, maxPhotos, openPrivateLibrary, privatePackage,
   readPhoto, readPrivateFile, recordsFor, savePrivateRecords
-} from "./private.mjs";
-import { fetchGitHubPack, githubSettings, loadGitHubSource, lockToken, saveGitHubSource, unlockToken } from "./github.mjs";
+} from "./private.mjs?v=3";
+import { fetchGitHubPack, githubSettings, loadGitHubSource, lockToken, saveGitHubSource, unlockToken } from "./github.mjs?v=3";
 import { equalNumbers, generateWorksheet, operations, readNumber } from "./math.mjs";
 import {
   activityTypes, assessmentLessons, assessmentStudyDays, bestQuizAttempts, dayDate, finalDay, moveMonth,
@@ -709,7 +709,7 @@ function renderGitHub() {
         <p>Utwórz osobny token <em>fine-grained</em> dla tego repozytorium. Ustaw uprawnienie <strong>Contents → Read-only</strong>.</p>
         <p><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">Utwórz token na GitHubie</a></p>
         ${field("Użytkownik/repozytorium lub adres GitHub", "repository", repository, 180, { placeholder: "np. rodzic/materialy-anna" })}
-        ${field("Ścieżka pliku w repozytorium", "filename", githubSource?.settings.path ?? "", 240, { optional: true, placeholder: "materialy-prywatne.powtorka.json" })}
+        ${field("Ścieżka pliku w repozytorium (opcjonalnie)", "filename", githubSource?.settings.path ?? "", 240, { optional: true, placeholder: "materialy-prywatne.powtorka.json" })}
         <label class="field"><span>${githubSource ? "Nowy token" : "Token GitHub"}</span><input type="password" name="github-token" autocomplete="off" spellcheck="false" maxlength="261" required></label>
         <div class="button-row calendar-actions">
           <button type="submit" class="button primary">Zapisz i pobierz materiały</button>
@@ -983,12 +983,12 @@ async function connectGitHub(data) {
 
 async function updateGitHub() {
   const source = githubSource;
-  const pack = await fetchGitHubPack(source.settings, await unlockToken(source.credentials), { etag: source.etag });
+  const pack = await fetchGitHubPack(source.settings, await unlockToken(source.credentials), { revision: source.revision });
   if (!pack) {
     notify("Materiały z GitHuba są aktualne.");
     return;
   }
-  const next = { ...source, ...pack, syncedAt: new Date().toISOString() };
+  const next = { ...source, ...pack, id: crypto.randomUUID(), syncedAt: new Date().toISOString() };
   await saveGitHubSource(privateDatabase, next, source.id);
   githubSource = next;
   updateBadge();
