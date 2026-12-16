@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' blob:; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="theme-color" content="#f7f6fb">
+  <meta name="description" content="Notatki, fiszki i quizy do nauki w klasie 4.">
+  <title>Powtórka • Nauka w klasie 4</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#tresc">Przejdź do treści</a>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Powtórka, strona główna">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span>Powtórka<small>Klasa 4</small></span>
+      </a>
+      <nav class="navigation" aria-label="Menu główne">
+        <a href="#" data-nav="home"><span aria-hidden="true">⌂</span>Start</a>
+        <a href="#materialy" data-nav="materialy"><span aria-hidden="true">▤</span>Materiały</a>
+        <a href="#powtorki" data-nav="powtorki"><span aria-hidden="true">↻</span>Powtórki<span id="due-count" class="nav-count" hidden></span></a>
+        <a href="#kalendarz" data-nav="kalendarz"><span aria-hidden="true">▦</span>Kalendarz</a>
+        <a href="#wyniki" data-nav="wyniki"><span aria-hidden="true">▥</span>Wyniki</a>
+      </nav>
+      <a href="#rodzic" class="parent-link" data-nav="rodzic"><span aria-hidden="true">⚙</span>Dla rodzica</a>
+    </aside>
+    <div class="workspace">
+      <div id="storage-warning" class="notice" role="status" hidden></div>
+      <div id="message" class="toast" role="status" aria-live="polite"></div>
+      <main id="tresc" tabindex="-1" aria-busy="true">
+        <p>Wczytuję materiały…</p>
+        <noscript>Włącz JavaScript w przeglądarce, aby korzystać z Powtórki.</noscript>
+      </main>
+    </div>
+  </div>
+</body>
+</html>
